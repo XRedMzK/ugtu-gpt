@@ -1,0 +1,41 @@
+{
+  "family": "Hydrogenium 9B",
+  "scope": "FFN",
+  "status": "approved",
+  "approved_on": "2026-12-22",
+  "donor_evaluated": "Qwen3.5-9B-Base",
+  "ffn": {
+    "name": "Dense SwiGLU",
+    "num_layers": 32,
+    "input_width": 4096,
+    "intermediate_width": 12288,
+    "bias": false,
+    "activation": "silu",
+    "router": false,
+    "sparsification": false,
+    "gate_proj": [
+      4096,
+      12288
+    ],
+    "up_proj": [
+      4096,
+      12288
+    ],
+    "down_proj": [
+      12288,
+      4096
+    ],
+    "projection_order": "input, output",
+    "parameters_per_layer": 150994944,
+    "parameters_total_ffn": 4831838208
+  },
+  "excluded_from_default": [
+    "PhaseDown-384",
+    "SpanMix-512",
+    "token-routed MoE",
+    "activation sparsity"
+  ],
+  "experiment": "H9-FFN-Q1",
+  "results": "results.json",
+  "checkpoint_released": false
+}
