@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UGTU GPT · Сравнение памяти в семи архитектурах</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1521;--fg:#ecf4ff;--dim:#afc1d4;--line:#2e3e53;--mint:#6be7c5;--gold:#ffd38b;--blue:#97baff;--lilac:#c6afff;--pink:#ffabb5;--cyan:#6de4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:30px 32px 44px}
+header,nav,.metrics,.key,.row,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{color:var(--mint);font-size:.82rem;letter-spacing:.09em;font-weight:650;text-transform:uppercase}
+h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.035em;margin:.55em 0 .2em}
+h2{margin:0 0 12px;font-size:1.15rem;font-weight:630}
+p{color:var(--dim);margin:.35em 0 1.3em}
+select{max-width:100%;background:#152234;color:var(--fg);border:1px solid #445a75;padding:10px 14px;cursor:pointer;border-radius:8px;font:inherit}
+select:hover{border-color:var(--mint)}
+small,.note,.key,.links{color:var(--dim);font-size:.89rem}
+.metrics{margin:23px 0;padding:18px 0;border-block:1px solid var(--line);gap:20px}
+.metrics>div{flex:1;min-width:137px}
+strong{font-size:1.53rem;display:block;font-weight:650}
+section{margin-top:21px}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.cell{border-radius:5px;padding:9px 10px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:3px;color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,#111b29);border-left:3px solid var(--tone)}
+.cell i{font-size:.75rem;font-style:normal;font-weight:400}
+.key{gap:9px 25px;margin-top:10px}.key b{font-weight:600}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding-top:20px;border-top:1px solid var(--line)}
+.rail{background:#223146;border-radius:6px;height:12px;overflow:hidden;margin:6px 0 12px}
+.fill{height:100%;background:var(--mint);border-radius:5px}
+.row{gap:5px}.row>span:last-child{font-weight:600}
+label{display:block;margin-top:8px}
+input{accent-color:var(--mint);height:16px;width:16px;margin:0 6px 0 0;vertical-align:middle}
+#capacity{margin-top:14px;display:block;font-weight:600}
+#explain{margin:12px 0 0;min-height:3em}
+.links{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;gap:16px}
+a{color:var(--blue);text-underline-offset:4px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{grid-template-columns:1fr}.cell{padding:7px;font-size:.9rem}main{padding:20px 15px}}
+@media (max-width:480px){select{font-size:.93rem;padding:8px}nav{gap:5px}.cell{flex-direction:column}.metrics{gap:10px}.metrics>div{min-width:44%}strong{font-size:1.18rem}}
+</style>
+<main>
+<header><span>UGTU GPT · 32 слоя</span><span>Проект · расчёт без весов</span></header>
+<h1>Ученик для Qwen 4 35B A3B</h1>
+<p>Планируем перенести текстовые веса Qwen3.5-9B-Base и обучить модель на ответах и распределениях Qwen 4 35B A3B Q4_K_M.</p>
+<nav aria-label="Вариант архитектуры">
+<label for="mode">Рекуррентные слои</label>
+<select id="mode">
+<option value="gdn">24 GDN · донор</option>
+<option value="grouped8">16 GDN + 8 групповых</option>
+<option value="kda8">16 GDN + 8 KDA</option>
+<option value="pkda8">16 GDN + 8 PKDA</option>
+<option value="mixed" selected>8 GDN + 8 KDA + 8 PKDA</option>
+<option value="kda24">24 KDA</option>
+<option value="pkda24">24 PKDA</option>
+</select>
+<label><input type="checkbox" id="local" checked> Окно 8 192 в четырёх GQA</label>
+</nav>
+<div class="metrics" aria-live="polite">
+<div><small>Текстовая модель</small><strong id="total"></strong></div>
+<div><small>Скрытая ширина</small><strong>4 096</strong></div>
+<div><small>Ширина SwiGLU</small><strong>12 288</strong></div>
+<div><small>Прирост к донору</small><strong id="extra"></strong></div>
+</div>
+<section>
+<h2>Путь от эмбеддинга к выходной голове</h2>
+<div id="map" class="grid"></div>
+<div class="key">
+<span><b style="color:var(--blue)">GDN</b> · один гейт забывания</span>
+<span><b style="color:var(--mint)">8 × 16</b> · восемь групп каналов</span>
+<span><b style="color:var(--cyan)">KDA</b> · 128 каналов</span>
+<span><b style="color:var(--pink)">PKDA</b> · KDA с коррекцией записи</span>
+<span><b style="color:var(--gold)">Окно</b> · 8 192 позиции</span>
+<span><b style="color:var(--lilac)">Весь</b> · весь префикс</span>
+</div>
+<p id="explain"></p>
+</section>
+<section class="cols">
+<div>
+<div class="row"><h2>KV-кэш на одну последовательность</h2>
+<select id="ctx" aria-label="Длина контекста">
+<option value="8192">8K</option><option value="16384">16K</option><option value="32768">32K</option>
+<option value="65536">64K</option><option value="131072" selected>128K</option><option value="262144">256K</option>
+</select></div>
+<div class="row"><span>8 глобальных GQA</span><span id="kv0"></span></div>
+<div class="rail"><div class="fill" style="background:var(--blue);width:100%"></div></div>
+<div class="row"><span>Выбранный вариант</span><span id="kv1"></span></div>
+<div class="rail"><div class="fill" id="bar"></div></div>
+<p id="save"></p>
+<div class="note">Оценка BF16 при физическом вытеснении старых KV в локальных слоях. Вне графика остаются веса, свёртки, 48 МиБ основной рекуррентной памяти, состояние PKDA и временные буферы. Качество на этих длинах ещё не проверено.</div>
+</div>
+<div>
+<h2>Что помещается в 9 млрд параметров</h2>
+<div class="note">Дополнительные модули донора можно включить в расчёт. Это меняет только сумму на этой странице.</div>
+<label><input id="mtp" type="checkbox"> MTP · ещё 243,29 млн</label>
+<label><input id="vision" type="checkbox"> Зрение · ещё 456,01 млн</label>
+<output id="capacity"></output>
+<p class="note" id="limit"></p>
+</div>
+</section>
+<section class="links">Группы, KDA и PKDA меняют работу памяти. Окно меняет доступ к токенам. Эти настройки можно переключать независимо. Схема не предсказывает качество или скорость модели.</section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const fmt=(x,d=0)=>x.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const variants={
+  gdn:['GDN','GDN','GDN'],
+  grouped8:['GDN','GDN','Group'],
+  kda8:['GDN','GDN','KDA'],
+  pkda8:['GDN','GDN','PKDA'],
+  mixed:['GDN','KDA','PKDA'],
+  kda24:['KDA','KDA','KDA'],
+  pkda24:['PKDA','PKDA','PKDA']
+};
+const info={
+  gdn:'Исходный текстовый декодер при выключенном окне. Восемь полных слоёв GQA разделены тройками Gated DeltaNet.',
+  grouped8:'В третьем слое каждой четвёрки за 128 каналов ключа отвечают восемь групп с отдельными коэффициентами забывания.',
+  kda8:'Те же восемь позиций получают поканальное забывание. При ранге проекции 128 это на 30 720 параметров больше, чем у группового варианта.',
+  pkda8:'Сравните с восемью KDA на тех же позициях. PKDA учитывает историю ключей при записи в память.',
+  mixed:'Гипотеза о порядке операций. В каждой четвёрке скалярное забывание сменяется поканальным, затем PKDA корректирует запись в память.',
+  kda24:'Поканальное забывание во всех рекуррентных слоях. Сравнение с 24 GDN показывает суммарный эффект их замены.',
+  pkda24:'Коррекция записи во всех рекуррентных слоях. Сравните с 24 KDA при том же режиме окна.'
+};
+const labels={GDN:['GDN','blue'],Group:['8 × 16','mint'],KDA:['KDA','cyan'],PKDA:['PKDA','pink']};
+const scalar=32*(4096+1);
+const kda=4096*128+128*32*128+32*128-scalar;
+const delta={GDN:0,Group:7*scalar,KDA:kda,PKDA:kda+32*(2*4096+3)};
+function draw(){
+  const mode=el('mode').value, windowed=el('local').checked, triple=variants[mode];
+  const add=8*triple.reduce((n,key)=>n+delta[key],0);
+  const n=8953803264+add;
+  el('total').textContent=fmt(n/1e9,3)+'B';
+  el('extra').textContent=fmt(add/1e6,3)+' млн';
+  let html='';
+  for(let i=1;i<=32;i++){
+    const [tag,color]=i%4===0?(i%8===4&&windowed?['Окно','gold']:['Весь','lilac']):
+      labels[triple[(i-1)%4]];
+    html+='<div class="cell" style="--tone:var(--'+color+')"><i>'+String(i).padStart(2,'0')+'</i>'+tag+'</div>';
+  }
+  el('map').innerHTML=html;
+  el('explain').textContent=info[mode];
+  const t=Number(el('ctx').value);
+  const base=8*t*4096/2**30;
+  const kv=windowed?4*(t+Math.min(8192,t))*4096/2**30:base;
+  el('kv0').textContent=fmt(base,3)+' ГиБ';
+  el('kv1').textContent=fmt(kv,3)+' ГиБ';
+  el('save').textContent='Экономия '+fmt(base-kv,3)+' ГиБ ('+fmt((1-kv/base)*100,2)+'%)';
+  el('bar').style.width=100*kv/base+'%';
+  const all=n+(el('mtp').checked?243290624:0)+(el('vision').checked?456010480:0);
+  const room=9e9-all;
+  el('capacity').textContent=fmt(all)+' параметров';
+  el('capacity').style.color=room>=0?'var(--mint)':'var(--gold)';
+  el('limit').textContent=(room>=0?'Остаётся ':'Превышение на ')+fmt(Math.abs(room)/1e6,2)+' млн';
+}
+for(const id of ['ctx','mtp','vision','mode','local'])el(id).onchange=draw;
+draw();
+</script>
+</html>

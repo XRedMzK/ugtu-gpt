@@ -1,0 +1,71 @@
+{
+  "dtype": "float64",
+  "device": "cpu",
+  "positions": 8,
+  "results": [
+    {
+      "seed": 7,
+      "groups": 8,
+      "output_error": 0.0,
+      "state_error": 0.0,
+      "gradient_sum_error": 2.42861286636753e-17,
+      "heads_with_gradient_spread": 32
+    },
+    {
+      "seed": 7,
+      "groups": 128,
+      "output_error": 0.0,
+      "state_error": 0.0,
+      "gradient_sum_error": 3.122502256758253e-17,
+      "heads_with_gradient_spread": 32
+    },
+    {
+      "seed": 11,
+      "groups": 8,
+      "output_error": 0.0,
+      "state_error": 0.0,
+      "gradient_sum_error": 2.2551405187698492e-17,
+      "heads_with_gradient_spread": 32
+    },
+    {
+      "seed": 11,
+      "groups": 128,
+      "output_error": 0.0,
+      "state_error": 0.0,
+      "gradient_sum_error": 2.2551405187698492e-17,
+      "heads_with_gradient_spread": 32
+    },
+    {
+      "seed": 23,
+      "groups": 8,
+      "output_error": 0.0,
+      "state_error": 0.0,
+      "gradient_sum_error": 1.431146867680866e-17,
+      "heads_with_gradient_spread": 32
+    },
+    {
+      "seed": 23,
+      "groups": 128,
+      "output_error": 0.0,
+      "state_error": 0.0,
+      "gradient_sum_error": 1.8648277366750676e-17,
+      "heads_with_gradient_spread": 32
+    },
+    {
+      "seed": 31,
+      "groups": 8,
+      "output_error": 0.0,
+      "state_error": 0.0,
+      "gradient_sum_error": 2.42861286636753e-17,
+      "heads_with_gradient_spread": 32
+    },
+    {
+      "seed": 31,
+      "groups": 128,
+      "output_error": 0.0,
+      "state_error": 0.0,
+      "gradient_sum_error": 2.7755575615628914e-17,
+      "heads_with_gradient_spread": 32
+    }
+  ]
+}
