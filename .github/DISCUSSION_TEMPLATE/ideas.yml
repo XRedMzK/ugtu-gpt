@@ -1,0 +1,19 @@
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Что предлагаете попробовать?
+      description: Опишите идею и ожидаемый эффект. Можно поделиться и ранним наброском.
+      placeholder: Хочу проверить, сохранит ли маленькая модель точность на коротких текстах, если ограничить окно внимания в каждом втором слое.
+    validations:
+      required: true
+  - type: textarea
+    id: experiment
+    attributes:
+      label: Как проверить идею?
+      description: С чем сравнить результат? Что оставить одинаковым в обоих запусках?
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Чем могут помочь участники?
+      placeholder: Ищу небольшой набор русскоязычных текстов для проверки на длинном контексте.

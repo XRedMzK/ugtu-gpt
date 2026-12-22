@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="340" viewBox="0 0 1600 340" role="img" aria-labelledby="title description">
+  <title id="title">Объём KV-кэша для 8 192 токенов в примере UGTU GPT</title>
+  <desc id="description">Слева восемь голов запросов используют восемь отдельных KV-голов. Справа те же восемь голов запросов используют две KV-головы, по одной на группу из четырёх.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2=".6">
+      <stop stop-color="#081124"/>
+      <stop offset="1" stop-color="#0b1930"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="340" fill="url(#background)" rx="24"/>
+  <path d="M800 44V296" stroke="#304462" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" fill="#f3f8ff">
+    <g transform="translate(0,0)">
+      <text x="54" y="77" text-anchor="start" font-size="42">MHA</text>
+      <text x="746" y="77" text-anchor="end" font-size="39" fill="#94c1ff">1 ГиБ</text>
+      <path d="M92 170C92 206 92 198 92 234" stroke="#94c1ff" stroke-width="3.5" fill="none"/>
+      <path d="M180 170C180 206 180 198 180 234" stroke="#94c1ff" stroke-width="3.5" fill="none"/>
+      <path d="M268 170C268 206 268 198 268 234" stroke="#94c1ff" stroke-width="3.5" fill="none"/>
+      <path d="M356 170C356 206 356 198 356 234" stroke="#94c1ff" stroke-width="3.5" fill="none"/>
+      <path d="M444 170C444 206 444 198 444 234" stroke="#94c1ff" stroke-width="3.5" fill="none"/>
+      <path d="M532 170C532 206 532 198 532 234" stroke="#94c1ff" stroke-width="3.5" fill="none"/>
+      <path d="M620 170C620 206 620 198 620 234" stroke="#94c1ff" stroke-width="3.5" fill="none"/>
+      <path d="M708 170C708 206 708 198 708 234" stroke="#94c1ff" stroke-width="3.5" fill="none"/>
+      <rect x="54" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="92" y="150" font-size="29" fill="#e1ebff">Q1</text>
+      <rect x="142" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="180" y="150" font-size="29" fill="#e1ebff">Q2</text>
+      <rect x="230" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="268" y="150" font-size="29" fill="#e1ebff">Q3</text>
+      <rect x="318" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="356" y="150" font-size="29" fill="#e1ebff">Q4</text>
+      <rect x="406" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="444" y="150" font-size="29" fill="#e1ebff">Q5</text>
+      <rect x="494" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="532" y="150" font-size="29" fill="#e1ebff">Q6</text>
+      <rect x="582" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="620" y="150" font-size="29" fill="#e1ebff">Q7</text>
+      <rect x="670" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="708" y="150" font-size="29" fill="#e1ebff">Q8</text>
+      <rect x="54" y="234" width="76" height="60" rx="12" fill="#112f58" stroke="#94c1ff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="92" y="274" font-size="29" fill="#94c1ff">KV1</text>
+      <rect x="142" y="234" width="76" height="60" rx="12" fill="#112f58" stroke="#94c1ff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="180" y="274" font-size="29" fill="#94c1ff">KV2</text>
+      <rect x="230" y="234" width="76" height="60" rx="12" fill="#112f58" stroke="#94c1ff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="268" y="274" font-size="29" fill="#94c1ff">KV3</text>
+      <rect x="318" y="234" width="76" height="60" rx="12" fill="#112f58" stroke="#94c1ff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="356" y="274" font-size="29" fill="#94c1ff">KV4</text>
+      <rect x="406" y="234" width="76" height="60" rx="12" fill="#112f58" stroke="#94c1ff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="444" y="274" font-size="29" fill="#94c1ff">KV5</text>
+      <rect x="494" y="234" width="76" height="60" rx="12" fill="#112f58" stroke="#94c1ff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="532" y="274" font-size="29" fill="#94c1ff">KV6</text>
+      <rect x="582" y="234" width="76" height="60" rx="12" fill="#112f58" stroke="#94c1ff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="620" y="274" font-size="29" fill="#94c1ff">KV7</text>
+      <rect x="670" y="234" width="76" height="60" rx="12" fill="#112f58" stroke="#94c1ff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="708" y="274" font-size="29" fill="#94c1ff">KV8</text>
+    </g>
+    <g transform="translate(800,0)">
+      <text x="54" y="77" text-anchor="start" font-size="42">GQA</text>
+      <text x="746" y="77" text-anchor="end" font-size="39" fill="#75f4cb">256 МиБ</text>
+      <path d="M92 170C92 206 224 198 224 234" stroke="#75f4cb" stroke-width="3.5" fill="none"/>
+      <path d="M180 170C180 206 224 198 224 234" stroke="#75f4cb" stroke-width="3.5" fill="none"/>
+      <path d="M268 170C268 206 224 198 224 234" stroke="#75f4cb" stroke-width="3.5" fill="none"/>
+      <path d="M356 170C356 206 224 198 224 234" stroke="#75f4cb" stroke-width="3.5" fill="none"/>
+      <path d="M444 170C444 206 576 198 576 234" stroke="#75f4cb" stroke-width="3.5" fill="none"/>
+      <path d="M532 170C532 206 576 198 576 234" stroke="#75f4cb" stroke-width="3.5" fill="none"/>
+      <path d="M620 170C620 206 576 198 576 234" stroke="#75f4cb" stroke-width="3.5" fill="none"/>
+      <path d="M708 170C708 206 576 198 576 234" stroke="#75f4cb" stroke-width="3.5" fill="none"/>
+      <rect x="54" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="92" y="150" font-size="29" fill="#e1ebff">Q1</text>
+      <rect x="142" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="180" y="150" font-size="29" fill="#e1ebff">Q2</text>
+      <rect x="230" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="268" y="150" font-size="29" fill="#e1ebff">Q3</text>
+      <rect x="318" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="356" y="150" font-size="29" fill="#e1ebff">Q4</text>
+      <rect x="406" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="444" y="150" font-size="29" fill="#e1ebff">Q5</text>
+      <rect x="494" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="532" y="150" font-size="29" fill="#e1ebff">Q6</text>
+      <rect x="582" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="620" y="150" font-size="29" fill="#e1ebff">Q7</text>
+      <rect x="670" y="110" width="76" height="60" rx="12" fill="#1a2b47" stroke="#e1ebff" stroke-opacity=".72" stroke-width="2"/>
+      <text x="708" y="150" font-size="29" fill="#e1ebff">Q8</text>
+      <rect x="164" y="234" width="120" height="60" rx="12" fill="#0f393d" stroke="#75f4cb" stroke-opacity=".72" stroke-width="2"/>
+      <text x="224" y="274" font-size="29" fill="#75f4cb">KV1</text>
+      <rect x="516" y="234" width="120" height="60" rx="12" fill="#0f393d" stroke="#75f4cb" stroke-opacity=".72" stroke-width="2"/>
+      <text x="576" y="274" font-size="29" fill="#75f4cb">KV2</text>
+    </g>
+  </g>
+</svg>

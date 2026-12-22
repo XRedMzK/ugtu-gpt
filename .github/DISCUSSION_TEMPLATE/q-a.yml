@@ -1,0 +1,14 @@
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Вопрос
+      description: Что хочется понять? Можно начать с одной фразы.
+      placeholder: Почему маску внимания накладывают до softmax? Что изменится, если обнулить веса после него?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Контекст
+      description: Если есть, добавьте ссылку на статью, фрагмент кода или пример, на котором возник вопрос.
