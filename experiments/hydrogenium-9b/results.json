@@ -1,0 +1,65 @@
+{
+  "budget": {
+    "reference": "Qwen3.5-9B-Base text shapes, no MTP or vision",
+    "dense_total": 8953803264,
+    "dense_active": 7936688640,
+    "hybrid_layers_one_based": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "cases": {
+      "clone128": {
+        "shared": 12160,
+        "experts": 4,
+        "expert_width": 128,
+        "top_k": 2,
+        "router_parameters": 131072,
+        "active_width": 12416,
+        "total": 8991683072,
+        "active": 7949402624,
+        "bf16_extra_mib": 72.25,
+        "active_change_pct": 0.1602
+      },
+      "clone512": {
+        "shared": 11776,
+        "experts": 4,
+        "expert_width": 512,
+        "top_k": 2,
+        "router_parameters": 131072,
+        "active_width": 12800,
+        "total": 9104929280,
+        "active": 7987151360,
+        "bf16_extra_mib": 288.25,
+        "active_change_pct": 0.6358
+      },
+      "split512": {
+        "shared": 8192,
+        "experts": 8,
+        "expert_width": 512,
+        "top_k": 2,
+        "router_parameters": 262144,
+        "active_width": 9216,
+        "total": 8954065408,
+        "active": 7634960896,
+        "bf16_extra_mib": 0.5,
+        "active_change_pct": -3.8017
+      }
+    }
+  },
+  "synthetic_check": {
+    "dtype": "float64",
+    "device": "cpu",
+    "seeds": 32,
+    "positions": 2048,
+    "clone_max_abs_error": 2.9976021664879227e-15,
+    "clone_max_initial_router_derivative": 5.8357326589869136e-18,
+    "clone_down_derivatives_pairwise_distinct": true,
+    "split_positions_without_exact_unscaled_pair": 2048
+  }
+}
