@@ -1,0 +1,708 @@
+{
+  "base": {
+    "mc": 137,
+    "raw_breakdown": {
+      "global_mmlu_ru": 35,
+      "logiqa": 30,
+      "commonsense_qa": 43,
+      "mmlu_pro": 29
+    },
+    "direct": {
+      "act": 12,
+      "multi": 5,
+      "one": 5,
+      "solve": 11,
+      "tool": 8,
+      "verify": 5
+    },
+    "total_direct": 46,
+    "direct_h9": 28,
+    "direct_one_by_topic": {
+      "state": 5,
+      "python": 0,
+      "math": 0,
+      "logic": 0
+    },
+    "direct_multi_by_topic": {
+      "state": 5,
+      "python": 0,
+      "math": 0,
+      "logic": 0
+    },
+    "neutral": [
+      {
+        "name": "ru_passages",
+        "n": 512,
+        "equal": true,
+        "min_cos": 0.9999998211860657
+      },
+      {
+        "name": "cpp",
+        "n": 512,
+        "equal": true,
+        "min_cos": 0.9999998211860657
+      },
+      {
+        "name": "math",
+        "n": 512,
+        "equal": true,
+        "min_cos": 0.9999998211860657
+      }
+    ],
+    "cache_replay": [
+      133,
+      133
+    ],
+    "h9": {
+      "256": {
+        "n": 72,
+        "correct": 45,
+        "natural": 31,
+        "forced": 41,
+        "invalid_end": 0,
+        "unfinished": 15,
+        "mean_thinking": 214.91666666666666,
+        "median_thinking": 256.0,
+        "max_thinking": 256,
+        "total_thinking": 15474,
+        "by_role": {
+          "solve": 21,
+          "act": 14,
+          "verify": 10
+        },
+        "solved_triples": 7
+      },
+      "512": {
+        "n": 72,
+        "correct": 52,
+        "natural": 50,
+        "forced": 22,
+        "invalid_end": 0,
+        "unfinished": 10,
+        "mean_thinking": 316.9583333333333,
+        "median_thinking": 289.5,
+        "max_thinking": 512,
+        "total_thinking": 22821,
+        "by_role": {
+          "solve": 22,
+          "act": 16,
+          "verify": 14
+        },
+        "solved_triples": 10
+      },
+      "1024": {
+        "n": 72,
+        "correct": 60,
+        "natural": 61,
+        "forced": 11,
+        "invalid_end": 0,
+        "unfinished": 6,
+        "mean_thinking": 429.6388888888889,
+        "median_thinking": 289.5,
+        "max_thinking": 1024,
+        "total_thinking": 30934,
+        "by_role": {
+          "solve": 22,
+          "act": 20,
+          "verify": 18
+        },
+        "solved_triples": 16
+      },
+      "2048": {
+        "n": 72,
+        "correct": 60,
+        "natural": 65,
+        "forced": 7,
+        "invalid_end": 0,
+        "unfinished": 4,
+        "mean_thinking": 550.7222222222222,
+        "median_thinking": 289.5,
+        "max_thinking": 2048,
+        "total_thinking": 39652,
+        "by_role": {
+          "solve": 22,
+          "act": 19,
+          "verify": 19
+        },
+        "solved_triples": 15
+      }
+    },
+    "medium_h9": {
+      "n": 72,
+      "correct": 60,
+      "natural": 65,
+      "forced": 7,
+      "invalid_end": 0,
+      "unfinished": 4,
+      "mean_thinking": 550.7222222222222,
+      "median_thinking": 289.5,
+      "max_thinking": 2048,
+      "total_thinking": 39652,
+      "by_role": {
+        "solve": 22,
+        "act": 19,
+        "verify": 19
+      },
+      "solved_triples": 15
+    },
+    "identical_replays": 48,
+    "multi": {
+      "256": {
+        "n": 24,
+        "correct": 6,
+        "natural": 5,
+        "forced": 19,
+        "invalid_end": 0,
+        "unfinished": 15,
+        "mean_thinking": 228.54166666666666,
+        "median_thinking": 256.0,
+        "max_thinking": 256,
+        "total_thinking": 5485,
+        "correct_when_forced": 1,
+        "topics": {
+          "state": 6,
+          "python": 0,
+          "math": 0,
+          "logic": 0
+        },
+        "wins_vs_previous": 1,
+        "losses_vs_previous": 0
+      },
+      "512": {
+        "n": 24,
+        "correct": 10,
+        "natural": 10,
+        "forced": 14,
+        "invalid_end": 0,
+        "unfinished": 10,
+        "mean_thinking": 412.1666666666667,
+        "median_thinking": 512.0,
+        "max_thinking": 512,
+        "total_thinking": 9892,
+        "correct_when_forced": 0,
+        "topics": {
+          "state": 6,
+          "python": 1,
+          "math": 3,
+          "logic": 0
+        },
+        "wins_vs_previous": 4,
+        "losses_vs_previous": 0
+      },
+      "1024": {
+        "n": 24,
+        "correct": 17,
+        "natural": 14,
+        "forced": 10,
+        "invalid_end": 0,
+        "unfinished": 3,
+        "mean_thinking": 658.25,
+        "median_thinking": 722.5,
+        "max_thinking": 1024,
+        "total_thinking": 15798,
+        "correct_when_forced": 3,
+        "topics": {
+          "state": 6,
+          "python": 4,
+          "math": 4,
+          "logic": 3
+        },
+        "wins_vs_previous": 7,
+        "losses_vs_previous": 0
+      },
+      "2048": {
+        "n": 24,
+        "correct": 22,
+        "natural": 20,
+        "forced": 4,
+        "invalid_end": 0,
+        "unfinished": 2,
+        "mean_thinking": 986.3333333333334,
+        "median_thinking": 722.5,
+        "max_thinking": 2048,
+        "total_thinking": 23672,
+        "correct_when_forced": 2,
+        "topics": {
+          "state": 6,
+          "python": 6,
+          "math": 5,
+          "logic": 5
+        },
+        "wins_vs_previous": 6,
+        "losses_vs_previous": 1
+      },
+      "4096": {
+        "n": 24,
+        "correct": 24,
+        "natural": 24,
+        "forced": 0,
+        "invalid_end": 0,
+        "unfinished": 0,
+        "mean_thinking": 1095.7916666666667,
+        "median_thinking": 722.5,
+        "max_thinking": 3028,
+        "total_thinking": 26299,
+        "correct_when_forced": 0,
+        "topics": {
+          "state": 6,
+          "python": 6,
+          "math": 6,
+          "logic": 6
+        },
+        "wins_vs_previous": 2,
+        "losses_vs_previous": 0
+      },
+      "12288": {
+        "n": 24,
+        "correct": 24,
+        "natural": 24,
+        "forced": 0,
+        "invalid_end": 0,
+        "unfinished": 0,
+        "mean_thinking": 1095.7916666666667,
+        "median_thinking": 722.5,
+        "max_thinking": 3028,
+        "total_thinking": 26299,
+        "correct_when_forced": 0,
+        "topics": {
+          "state": 6,
+          "python": 6,
+          "math": 6,
+          "logic": 6
+        },
+        "wins_vs_previous": 0,
+        "losses_vs_previous": 0
+      }
+    },
+    "context": {
+      "4096": {
+        "hits": 10,
+        "avg_nll": 0.880783025175333,
+        "peak_alloc_gib": 19.6692476272583,
+        "peak_reserved_gib": 21.45703125,
+        "kv_gib": 0.125,
+        "prefill_seconds": 0.8928637659992091,
+        "single": 5,
+        "updated": 5
+      },
+      "65536": {
+        "hits": 7,
+        "avg_nll": 1.4681744426488876,
+        "peak_alloc_gib": 19.243779182434082,
+        "peak_reserved_gib": 19.375,
+        "kv_gib": 2.0,
+        "prefill_seconds": 10.714357808000386,
+        "single": 5,
+        "updated": 2
+      },
+      "131072": {
+        "hits": 10,
+        "avg_nll": 1.361936166882515,
+        "peak_alloc_gib": 21.259995460510254,
+        "peak_reserved_gib": 21.435546875,
+        "kv_gib": 4.0,
+        "prefill_seconds": 23.531395133999467,
+        "single": 5,
+        "updated": 5
+      },
+      "262144": {
+        "hits": 6,
+        "avg_nll": 1.475597932934761,
+        "peak_alloc_gib": 25.292119026184082,
+        "peak_reserved_gib": 25.388671875,
+        "kv_gib": 8.0,
+        "prefill_seconds": 64.08384071599994,
+        "single": 3,
+        "updated": 3
+      }
+    }
+  },
+  "chat": {
+    "mc": 139,
+    "raw_breakdown": {
+      "global_mmlu_ru": 35,
+      "logiqa": 33,
+      "commonsense_qa": 42,
+      "mmlu_pro": 29
+    },
+    "direct": {
+      "act": 7,
+      "multi": 6,
+      "one": 5,
+      "solve": 13,
+      "tool": 8,
+      "verify": 7
+    },
+    "total_direct": 46,
+    "direct_h9": 27,
+    "direct_one_by_topic": {
+      "state": 5,
+      "python": 0,
+      "math": 0,
+      "logic": 0
+    },
+    "direct_multi_by_topic": {
+      "state": 5,
+      "python": 0,
+      "math": 0,
+      "logic": 1
+    },
+    "neutral": [
+      {
+        "name": "ru_passages",
+        "n": 512,
+        "equal": true,
+        "min_cos": 0.9999998211860657
+      },
+      {
+        "name": "cpp",
+        "n": 512,
+        "equal": true,
+        "min_cos": 0.9999998211860657
+      },
+      {
+        "name": "math",
+        "n": 512,
+        "equal": true,
+        "min_cos": 0.9999998211860657
+      }
+    ],
+    "cache_replay": [
+      120,
+      120
+    ],
+    "h9": {
+      "256": {
+        "n": 72,
+        "correct": 44,
+        "natural": 3,
+        "forced": 69,
+        "invalid_end": 0,
+        "unfinished": 19,
+        "mean_thinking": 255.52777777777777,
+        "median_thinking": 256.0,
+        "max_thinking": 256,
+        "total_thinking": 18398,
+        "by_role": {
+          "solve": 21,
+          "act": 7,
+          "verify": 16
+        },
+        "solved_triples": 4
+      },
+      "512": {
+        "n": 72,
+        "correct": 48,
+        "natural": 27,
+        "forced": 45,
+        "invalid_end": 0,
+        "unfinished": 12,
+        "mean_thinking": 448.75,
+        "median_thinking": 512.0,
+        "max_thinking": 512,
+        "total_thinking": 32310,
+        "by_role": {
+          "solve": 22,
+          "act": 11,
+          "verify": 15
+        },
+        "solved_triples": 6
+      },
+      "1024": {
+        "n": 72,
+        "correct": 49,
+        "natural": 39,
+        "forced": 33,
+        "invalid_end": 0,
+        "unfinished": 9,
+        "mean_thinking": 714.8888888888889,
+        "median_thinking": 771.0,
+        "max_thinking": 1024,
+        "total_thinking": 51472,
+        "by_role": {
+          "solve": 23,
+          "act": 7,
+          "verify": 19
+        },
+        "solved_triples": 5
+      },
+      "2048": {
+        "n": 72,
+        "correct": 57,
+        "natural": 44,
+        "forced": 28,
+        "invalid_end": 0,
+        "unfinished": 4,
+        "mean_thinking": 1122.5694444444443,
+        "median_thinking": 771.0,
+        "max_thinking": 2048,
+        "total_thinking": 80825,
+        "by_role": {
+          "solve": 23,
+          "act": 12,
+          "verify": 22
+        },
+        "solved_triples": 12
+      }
+    },
+    "medium_h9": {
+      "n": 72,
+      "correct": 57,
+      "natural": 44,
+      "forced": 28,
+      "invalid_end": 0,
+      "unfinished": 4,
+      "mean_thinking": 1122.5694444444443,
+      "median_thinking": 771.0,
+      "max_thinking": 2048,
+      "total_thinking": 80825,
+      "by_role": {
+        "solve": 23,
+        "act": 12,
+        "verify": 22
+      },
+      "solved_triples": 12
+    },
+    "identical_replays": 48,
+    "multi": {
+      "256": {
+        "n": 24,
+        "correct": 5,
+        "natural": 0,
+        "forced": 24,
+        "invalid_end": 0,
+        "unfinished": 4,
+        "mean_thinking": 256,
+        "median_thinking": 256.0,
+        "max_thinking": 256,
+        "total_thinking": 6144,
+        "correct_when_forced": 5,
+        "topics": {
+          "state": 5,
+          "python": 0,
+          "math": 0,
+          "logic": 0
+        },
+        "wins_vs_previous": 1,
+        "losses_vs_previous": 2
+      },
+      "512": {
+        "n": 24,
+        "correct": 8,
+        "natural": 5,
+        "forced": 19,
+        "invalid_end": 0,
+        "unfinished": 1,
+        "mean_thinking": 483.4583333333333,
+        "median_thinking": 512.0,
+        "max_thinking": 512,
+        "total_thinking": 11603,
+        "correct_when_forced": 3,
+        "topics": {
+          "state": 6,
+          "python": 0,
+          "math": 2,
+          "logic": 0
+        },
+        "wins_vs_previous": 3,
+        "losses_vs_previous": 0
+      },
+      "1024": {
+        "n": 24,
+        "correct": 13,
+        "natural": 7,
+        "forced": 17,
+        "invalid_end": 0,
+        "unfinished": 0,
+        "mean_thinking": 859.7083333333334,
+        "median_thinking": 1024.0,
+        "max_thinking": 1024,
+        "total_thinking": 20633,
+        "correct_when_forced": 6,
+        "topics": {
+          "state": 6,
+          "python": 1,
+          "math": 3,
+          "logic": 3
+        },
+        "wins_vs_previous": 5,
+        "losses_vs_previous": 0
+      },
+      "2048": {
+        "n": 24,
+        "correct": 20,
+        "natural": 13,
+        "forced": 11,
+        "invalid_end": 0,
+        "unfinished": 0,
+        "mean_thinking": 1457.3333333333333,
+        "median_thinking": 1780.0,
+        "max_thinking": 2048,
+        "total_thinking": 34976,
+        "correct_when_forced": 7,
+        "topics": {
+          "state": 6,
+          "python": 5,
+          "math": 3,
+          "logic": 6
+        },
+        "wins_vs_previous": 7,
+        "losses_vs_previous": 0
+      },
+      "4096": {
+        "n": 24,
+        "correct": 23,
+        "natural": 17,
+        "forced": 7,
+        "invalid_end": 0,
+        "unfinished": 0,
+        "mean_thinking": 2195.9583333333335,
+        "median_thinking": 1780.0,
+        "max_thinking": 4096,
+        "total_thinking": 52703,
+        "correct_when_forced": 6,
+        "topics": {
+          "state": 6,
+          "python": 5,
+          "math": 6,
+          "logic": 6
+        },
+        "wins_vs_previous": 4,
+        "losses_vs_previous": 1
+      },
+      "12288": {
+        "n": 24,
+        "correct": 24,
+        "natural": 22,
+        "forced": 2,
+        "invalid_end": 0,
+        "unfinished": 0,
+        "mean_thinking": 3198.125,
+        "median_thinking": 1780.0,
+        "max_thinking": 12288,
+        "total_thinking": 76755,
+        "correct_when_forced": 2,
+        "topics": {
+          "state": 6,
+          "python": 6,
+          "math": 6,
+          "logic": 6
+        },
+        "wins_vs_previous": 1,
+        "losses_vs_previous": 0
+      }
+    },
+    "context": {
+      "4096": {
+        "hits": 11,
+        "avg_nll": 0.1605519933703666,
+        "peak_alloc_gib": 19.6692476272583,
+        "peak_reserved_gib": 21.45703125,
+        "kv_gib": 0.125,
+        "prefill_seconds": 0.9120728259995303,
+        "single": 6,
+        "updated": 5
+      },
+      "65536": {
+        "hits": 9,
+        "avg_nll": 0.4477582268300466,
+        "peak_alloc_gib": 19.243779182434082,
+        "peak_reserved_gib": 19.375,
+        "kv_gib": 2.0,
+        "prefill_seconds": 10.198689411000487,
+        "single": 6,
+        "updated": 3
+      },
+      "131072": {
+        "hits": 9,
+        "avg_nll": 0.46368423391443986,
+        "peak_alloc_gib": 21.259995460510254,
+        "peak_reserved_gib": 21.435546875,
+        "kv_gib": 4.0,
+        "prefill_seconds": 24.24495280999963,
+        "single": 6,
+        "updated": 3
+      },
+      "262144": {
+        "hits": 7,
+        "avg_nll": 1.0953219272584345,
+        "peak_alloc_gib": 25.292119026184082,
+        "peak_reserved_gib": 25.388671875,
+        "kv_gib": 8.0,
+        "prefill_seconds": 63.62969701899965,
+        "single": 5,
+        "updated": 2
+      }
+    }
+  },
+  "paired_mc": {
+    "chat_wins": 12,
+    "base_wins": 10,
+    "ties": 170,
+    "exact_two_sided_p": 0.8318119049072266
+  },
+  "paired_multi": {
+    "256": {
+      "chat_wins": 0,
+      "base_wins": 1,
+      "ties": 23,
+      "exact_two_sided_p": 1
+    },
+    "512": {
+      "chat_wins": 0,
+      "base_wins": 2,
+      "ties": 22,
+      "exact_two_sided_p": 0.5
+    },
+    "1024": {
+      "chat_wins": 2,
+      "base_wins": 6,
+      "ties": 16,
+      "exact_two_sided_p": 0.2890625
+    },
+    "2048": {
+      "chat_wins": 1,
+      "base_wins": 3,
+      "ties": 20,
+      "exact_two_sided_p": 0.625
+    },
+    "4096": {
+      "chat_wins": 0,
+      "base_wins": 1,
+      "ties": 23,
+      "exact_two_sided_p": 1
+    },
+    "12288": {
+      "chat_wins": 0,
+      "base_wins": 0,
+      "ties": 24,
+      "exact_two_sided_p": 1
+    }
+  },
+  "paired_h9_triples": {
+    "256": {
+      "chat_wins": 2,
+      "base_wins": 5,
+      "ties": 17,
+      "exact_two_sided_p": 0.453125
+    },
+    "512": {
+      "chat_wins": 3,
+      "base_wins": 7,
+      "ties": 14,
+      "exact_two_sided_p": 0.34375
+    },
+    "1024": {
+      "chat_wins": 0,
+      "base_wins": 11,
+      "ties": 13,
+      "exact_two_sided_p": 0.0009765625
+    },
+    "2048": {
+      "chat_wins": 3,
+      "base_wins": 6,
+      "ties": 15,
+      "exact_two_sided_p": 0.5078125
+    }
+  }
+}
