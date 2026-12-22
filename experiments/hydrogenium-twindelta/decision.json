@@ -1,0 +1,127 @@
+{
+  "family": "Hydrogenium 9B",
+  "scope": "attention only",
+  "status": "prototype design",
+  "implementation_names": {
+    "namespace": "Hydrogenium",
+    "TwinDelta": ["gated_delta_rule_split_v", "split_v", "split_v_active"],
+    "GainMatch": ["matched_pre_gdn2", "matched_pkda", "diagonal_normalized"],
+    "MirrorDelta": ["symmetric_atk", "symmetric_diagonal"],
+    "GramDelta": ["full_inverse_normalized"],
+    "KQ-Select": ["kq32", "kq64", "kq128", "kq64_block4", "kq64_mean", "kq128_mean"],
+    "SparQ-GQA": ["sparq64", "sparq64_mean"]
+  },
+  "donor_evaluated": "Qwen3.5-9B-Base",
+  "weights_built": false,
+  "training_started": false,
+  "layer_indexing": "one-based",
+  "num_hidden_layers": 32,
+  "repeat": 8,
+  "cycle": [
+    "gated_delta_rule_split_v",
+    "gated_delta_rule_split_v",
+    "gated_delta_rule_split_v",
+    "full_gqa"
+  ],
+  "gated_delta_rule_split_v": {
+    "display_name": "Hydrogenium TwinDelta",
+    "layers": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31
+    ],
+    "num_qk_heads": 16,
+    "qk_head_dim": 128,
+    "num_v_heads_before_split": 32,
+    "v_head_dim_before_split": 128,
+    "parts_per_v_head": 2,
+    "num_value_groups": 64,
+    "group_width": 64,
+    "value_projection_size": 4096,
+    "convolution_kernel": 4,
+    "decay": "original scalar per V head, broadcast to both halves",
+    "normalize_qk": true,
+    "qk_epsilon": 0.000001,
+    "gate_delta": {
+      "projection": [
+        4096,
+        96
+      ],
+      "bias": false,
+      "initial_output": "zero",
+      "offsets": [
+        "32 opposite erase shifts d",
+        "64 relative write shifts r"
+      ],
+      "erase_logit": "donor_logit + (+d or -d)",
+      "write_logit": "erase_logit + ln(16) * tanh(r / ln(16))",
+      "beta": "sigmoid(erase_logit)",
+      "value_rescale": "exp(gamma) / (1 + beta * expm1(gamma)), gamma = write_logit - erase_logit",
+      "gate_math": "float32"
+    },
+    "post_recurrence": "merge halves before original per-head gated norm and projection",
+    "state_shape_per_layer": [
+      64,
+      128,
+      64
+    ],
+    "state_dtype": "float32"
+  },
+  "full_gqa": {
+    "layers": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "num_attention_heads": 16,
+    "num_key_value_heads": 4,
+    "head_dim": 256,
+    "rope": "keep donor",
+    "gating": "keep donor",
+    "selection": "all causal positions",
+    "sparse_enabled": false
+  },
+  "text_parameter_budget": {
+    "donor": 8953803264,
+    "additional": 9437184,
+    "prototype": 8963240448,
+    "excluding": [
+      "MTP",
+      "vision",
+      "other component changes"
+    ]
+  },
+  "experimental_only": [
+    "GainMatch",
+    "MirrorDelta",
+    "GramDelta",
+    "KQ-Select",
+    "SparQ-GQA"
+  ]
+}

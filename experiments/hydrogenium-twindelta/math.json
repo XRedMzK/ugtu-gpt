@@ -1,0 +1,165 @@
+{
+  "stability": {
+    "svd_checks": 512,
+    "absolute_error": 8.881784197001252e-16,
+    "one_step_gdn2": 1.0564005217811827,
+    "one_step_preconditioned": 1.2214928153607865,
+    "common_erase_eigenvalue": 0.5,
+    "two_step_spectral_radius": 1.173270434653114,
+    "alpha_099_two_step": 1.149922353003517
+  },
+  "edits": {
+    "erase_two_fields": {
+      "shared_best_mse": 0.16000000000000003,
+      "split_mse": 3.851859888774472e-34
+    },
+    "append_same_value": {
+      "tied_best_squared_error": 0.25,
+      "split_independent_squared_error": 0.0
+    },
+    "key_side_counterexample": {
+      "standard_gdn2": [
+        1.3,
+        -0.7
+      ],
+      "scalar_erase_best_fixed_decay": [
+        1.0,
+        -1.0
+      ]
+    },
+    "two_keys_fixed_decay": {
+      "one_rank_min_frobenius": 0.8,
+      "delta_product_frobenius": 7.850462293418876e-17
+    },
+    "max_value_scale": 15.999999999999998
+  },
+  "streams": {
+    "d": 16,
+    "streams": 128,
+    "steps": 128,
+    "cases": {
+      "uniform": {
+        "tied": {
+          "mse": 0.004246600357546888,
+          "change_pct": 0.0,
+          "wins": 0,
+          "bootstrap95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagonal_normalized": {
+          "mse": 0.00409463527292514,
+          "change_pct": -3.5785115581145166,
+          "wins": 128,
+          "bootstrap95_delta": [
+            -0.00016442588361153393,
+            -0.0001397078786401211
+          ]
+        },
+        "symmetric_diagonal": {
+          "mse": 0.004306851575279847,
+          "change_pct": 1.4188106405134793,
+          "wins": 36,
+          "bootstrap95_delta": [
+            4.04073016412914e-05,
+            8.116486927749193e-05
+          ]
+        },
+        "full_inverse_normalized": {
+          "mse": 0.001696160472622276,
+          "change_pct": -60.0583918944026,
+          "wins": 128,
+          "bootstrap95_delta": [
+            -0.002671712794449869,
+            -0.0024302765442441357
+          ]
+        }
+      },
+      "anisotropic": {
+        "tied": {
+          "mse": 0.11105322870456963,
+          "change_pct": 0.0,
+          "wins": 0,
+          "bootstrap95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagonal_normalized": {
+          "mse": 0.06653254675573575,
+          "change_pct": -40.08949804356471,
+          "wins": 128,
+          "bootstrap95_delta": [
+            -0.04538821218497186,
+            -0.04369670503367422
+          ]
+        },
+        "symmetric_diagonal": {
+          "mse": 0.11008596957152503,
+          "change_pct": -0.8709869531283609,
+          "wins": 84,
+          "bootstrap95_delta": [
+            -0.0014696016706094346,
+            -0.00048009815931877414
+          ]
+        },
+        "full_inverse_normalized": {
+          "mse": 0.004945480210310043,
+          "change_pct": -95.54674792619825,
+          "wins": 128,
+          "bootstrap95_delta": [
+            -0.10805091979418273,
+            -0.10422634735148521
+          ]
+        }
+      },
+      "rotated": {
+        "tied": {
+          "mse": 0.11105322870456963,
+          "change_pct": 0.0,
+          "wins": 0,
+          "bootstrap95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagonal_normalized": {
+          "mse": 0.11004780635762268,
+          "change_pct": -0.9053517476935613,
+          "wins": 127,
+          "bootstrap95_delta": [
+            -0.001070711504002518,
+            -0.0009399448120540277
+          ]
+        },
+        "symmetric_diagonal": {
+          "mse": 0.11004087115512276,
+          "change_pct": -0.9115966831905409,
+          "wins": 128,
+          "bootstrap95_delta": [
+            -0.0010696720609597774,
+            -0.0009549421489987877
+          ]
+        },
+        "full_inverse_normalized": {
+          "mse": 0.004945480210310044,
+          "change_pct": -95.54674792619825,
+          "wins": 128,
+          "bootstrap95_delta": [
+            -0.1080509197941827,
+            -0.10422634735148521
+          ]
+        }
+      }
+    }
+  },
+  "budget": {
+    "text_donor": 8953803264,
+    "split_v_new_per_layer": 393216,
+    "split_v_text": 8963240448,
+    "split_v_state_mib_24_fp32": 48.0,
+    "original_state_mib_24_fp32": 48.0,
+    "full_gqa_kv_gib_131072_bf16": 4.0
+  }
+}
