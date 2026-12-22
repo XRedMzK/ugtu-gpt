@@ -1,0 +1,185 @@
+{
+  "one_step": {
+    "target": [
+      0.9,
+      0.9
+    ],
+    "tied_best": [
+      0.5,
+      0.5
+    ],
+    "independent": [
+      0.9,
+      0.9
+    ],
+    "scalar_min_mse": 0.16000000000000003,
+    "gdn2_mse": 0.0,
+    "tied_checks": 256,
+    "max_equivalence_error": 4.440892098500626e-16
+  },
+  "directional": {
+    "same_key_gain": 0.5,
+    "kda": [
+      0.35355339059327373,
+      0.35355339059327373
+    ],
+    "pkda": [
+      0.2693058220940051,
+      0.4378009590925424
+    ],
+    "relative_change_pct": [
+      -23.828810793724408,
+      23.82881079372443
+    ]
+  },
+  "forward": {
+    "sequences": 128,
+    "steps": 128,
+    "dimensions": 16,
+    "cases": {
+      "isotropic": {
+        "tied_baseline": 0.004246600357546888,
+        "pkda_fixed": 0.005698304861647843,
+        "pkda_equal_gain": 0.00409463527292514,
+        "fixed_change_pct": 34.185098240314616,
+        "equal_gain_change_pct": -3.5785115581145166,
+        "paired_delta_equal_gain": -0.0001519650846217471,
+        "bootstrap95_delta_equal_gain": [
+          -0.00016442588361153393,
+          -0.0001397078786401211
+        ],
+        "paired_delta_fixed": 0.0014517045041009557,
+        "bootstrap95_delta_fixed": [
+          0.0014113336502175296,
+          0.0014908013019405651
+        ],
+        "fixed_wins": 0,
+        "equal_gain_wins": 128
+      },
+      "anisotropic": {
+        "tied_baseline": 0.11105322870456963,
+        "pkda_fixed": 0.08129458232578471,
+        "pkda_equal_gain": 0.06653254675573575,
+        "fixed_change_pct": -26.796741279761104,
+        "equal_gain_change_pct": -40.08949804356471,
+        "paired_delta_equal_gain": -0.044520681948833865,
+        "bootstrap95_delta_equal_gain": [
+          -0.04538821218497186,
+          -0.04369670503367422
+        ],
+        "paired_delta_fixed": -0.029758646378784906,
+        "bootstrap95_delta_fixed": [
+          -0.03035342803070269,
+          -0.02918873521223443
+        ],
+        "fixed_wins": 128,
+        "equal_gain_wins": 128
+      },
+      "same_anisotropic_rotated": {
+        "tied_baseline": 0.11105322870456963,
+        "pkda_fixed": 0.1271536738258173,
+        "pkda_equal_gain": 0.11004780635762268,
+        "fixed_change_pct": 14.497953196911562,
+        "equal_gain_change_pct": -0.9053517476935613,
+        "paired_delta_equal_gain": -0.0010054223469469483,
+        "bootstrap95_delta_equal_gain": [
+          -0.001070711504002518,
+          -0.0009399448120540277
+        ],
+        "paired_delta_fixed": 0.016100445121247697,
+        "bootstrap95_delta_fixed": [
+          0.015766241448212155,
+          0.016433105774639745
+        ],
+        "fixed_wins": 0,
+        "equal_gain_wins": 127
+      }
+    }
+  },
+  "rank": {
+    "prefix": 256,
+    "exact_rank": 256,
+    "lower_bounds": {
+      "4": {
+        "slots": 192,
+        "min_relative_error": 0.49999994373160506
+      },
+      "128": {
+        "slots": 130,
+        "min_relative_error": 0.7015606810687184
+      }
+    },
+    "constant_key_compression_error": 8.326672684688674e-17
+  },
+  "sparse": {
+    "uniform": {
+      "token_shared": 0.25,
+      "block4_shared": 0.25,
+      "block128_group_local": 0.25,
+      "block4_group": 0.25,
+      "token_group": 0.25
+    },
+    "isolated": {
+      "token_shared": 0.9999815677026956,
+      "block4_shared": 0.24999999999999994,
+      "block128_group_local": 0.24999999999999994,
+      "block4_group": 0.24999999999999994,
+      "token_group": 0.9999815677026956
+    },
+    "different_groups": {
+      "token_shared": 0.24999999999999994,
+      "block4_shared": 0.24999999999999994,
+      "block128_group_local": 0.9531077197212772,
+      "block4_group": 0.9999815677026956,
+      "token_group": 0.9999815677026956
+    }
+  },
+  "cost": {
+    "context": 131072,
+    "unit": "stored main KV entries, main entries per query head, index positions per index head",
+    "selection": {
+      "full": [
+        131072,
+        131072,
+        0
+      ],
+      "dsa": [
+        131072,
+        2048,
+        131072
+      ],
+      "qsa": [
+        131072,
+        2048,
+        32768
+      ],
+      "msa": [
+        131072,
+        2048,
+        131072
+      ],
+      "csa": [
+        32896,
+        1152,
+        32768
+      ],
+      "hca": [
+        1152,
+        1152,
+        0
+      ]
+    },
+    "gqa_bf16_kv_gib_8_layers": 4.0
+  },
+  "gate_budget": {
+    "two_dense_gates": {
+      "extra_per_layer": 34344928,
+      "text_if_all_24": 9778081536
+    },
+    "joint_rank64": {
+      "extra_per_layer": 1576928,
+      "text_if_all_24": 8991649536
+    }
+  },
+  "elapsed_s": 0.1865
+}
