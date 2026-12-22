@@ -1,0 +1,284 @@
+{
+  "family": "Hydrogenium 9B",
+  "scope": "text decoder design",
+  "experiment": "H9-F1",
+  "primary_weights": {
+    "repo_id": "Qwen/Qwen3.5-9B-Base",
+    "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+    "component": "text",
+    "dtype": "bfloat16",
+    "quantization": null,
+    "tokenizer": "donor",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "eos_ids": [
+      248044,
+      248046
+    ],
+    "chat_template_url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/chat_template.jinja"
+  },
+  "comparison_weights": {
+    "repo_id": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "num_hidden_layers": 32,
+  "hidden_size": 4096,
+  "parameters": {
+    "base_text": 8953803264,
+    "twindelta": 9437184,
+    "main_text": 8963240448,
+    "with_optional_mtp": 9206531072,
+    "vision": 0
+  },
+  "attention": {
+    "cycle": [
+      "TwinDelta",
+      "TwinDelta",
+      "TwinDelta",
+      "full_gqa"
+    ],
+    "repeat": 8,
+    "n_recurrent": 24,
+    "n_full": 8,
+    "full_layers": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "transfer": "neutral, output of gate_delta initialized to zero",
+    "layer_indexing": "one-based",
+    "TwinDelta": {
+      "display_name": "Hydrogenium TwinDelta",
+      "layers": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31
+      ],
+      "num_qk_heads": 16,
+      "qk_head_dim": 128,
+      "num_v_heads_before_split": 32,
+      "v_head_dim_before_split": 128,
+      "parts_per_v_head": 2,
+      "num_value_groups": 64,
+      "group_width": 64,
+      "value_projection_size": 4096,
+      "convolution_kernel": 4,
+      "decay": "original scalar per V head, broadcast to both halves",
+      "normalize_qk": true,
+      "qk_epsilon": 1e-06,
+      "gate_delta": {
+        "projection": [
+          4096,
+          96
+        ],
+        "bias": false,
+        "initial_output": "zero",
+        "offsets": [
+          "32 opposite erase shifts d",
+          "64 relative write shifts r"
+        ],
+        "erase_logit": "donor_logit + (+d or -d)",
+        "write_logit": "erase_logit + ln(16) * tanh(r / ln(16))",
+        "beta": "sigmoid(erase_logit)",
+        "value_rescale": "exp(gamma) / (1 + beta * expm1(gamma)), gamma = write_logit - erase_logit",
+        "gate_math": "float32"
+      },
+      "post_recurrence": "merge halves before original per-head gated norm and projection",
+      "state_shape_per_layer": [
+        64,
+        128,
+        64
+      ],
+      "state_dtype": "float32"
+    },
+    "full_gqa": {
+      "layers": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "num_attention_heads": 16,
+      "num_key_value_heads": 4,
+      "head_dim": 256,
+      "rope": "keep donor",
+      "gating": "keep donor",
+      "selection": "all causal positions",
+      "sparse_enabled": false
+    }
+  },
+  "ffn": {
+    "type": "Dense SwiGLU",
+    "intermediate_size": 12288,
+    "num_layers": 32,
+    "bias": false,
+    "activation": "silu",
+    "router": false,
+    "sparsification": false
+  },
+  "residual": {
+    "type": "sequential_pre_rmsnorm",
+    "streams": 1,
+    "additions": 64,
+    "attention_update": "u = x + Attention(RMSNorm_attn(x))",
+    "ffn_update": "y = u + DenseSwiGLU(RMSNorm_ffn(u))",
+    "residual_storage": "bfloat16",
+    "residual_gain": 1.0,
+    "extra_gates": false,
+    "depth_attention": false
+  },
+  "normalization": {
+    "type": "Qwen3_5RMSNorm",
+    "placement": "pre_attention_pre_ffn_and_final",
+    "residual_stream_width": 4096,
+    "count_on_residual_stream": 65,
+    "rms_norm_eps": 1e-06,
+    "gain": "1 + checkpoint_weight",
+    "accumulation": "float32",
+    "output_dtype": "bfloat16",
+    "gqa_qk_norm": "donor per-head RMSNorm, before rotation",
+    "twindelta_qk_norm": "donor L2",
+    "twindelta_output_norm": "donor gated RMSNorm after rejoining the V halves"
+  },
+  "vocabulary": {
+    "vocab_size": 248320,
+    "embedding_dim": 4096,
+    "tie_word_embeddings": false,
+    "lm_head_bias": false,
+    "initialization": "separate donor tensors",
+    "parameters_per_table": 1017118720
+  },
+  "mtp": {
+    "separate_optional_module": true,
+    "default_enabled": false,
+    "required_by_main_decoder": false,
+    "initialization": "15 donor mtp.* tensors",
+    "num_hidden_layers": 1,
+    "fc_in": 8192,
+    "fc_out": 4096,
+    "reuses_input_embedding": true,
+    "reuses_lm_head": true,
+    "inputs": [
+      "normalized embedding of token t",
+      "normalized final hidden at t-1"
+    ],
+    "proposal": "one token at t+1",
+    "verification": "greedy main decoder with two positions and rollback of unaccepted state",
+    "parameters": 243290624,
+    "bf16_weight_bytes": 486581248,
+    "extra_kv_bytes_at_131072_bf16": 536870912,
+    "production_ready": false
+  },
+  "context": {
+    "default": 131072,
+    "extended_opt_in": 262144,
+    "max_position_embeddings": 262144,
+    "rope_parameters": {
+      "rope_type": "default",
+      "rope_theta": 10000000,
+      "partial_rotary_factor": 0.25,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "mrope_interleaved": true
+    },
+    "scope": "input + thinking + response, including control tokens",
+    "batch": 1,
+    "kv_dtype": "bfloat16",
+    "kv_bytes_per_token": 32768
+  },
+  "thinking": {
+    "default": "medium",
+    "profiles": {
+      "low": 512,
+      "medium": 2048,
+      "high": 4096,
+      "max": 12288
+    },
+    "unit": "maximum reasoning tokens per task",
+    "runtime": "policy.py",
+    "enforcement": "external controller",
+    "enable_thinking": true,
+    "native_four_levels": false,
+    "early_finish": true,
+    "closure_ids": [
+      248069,
+      271
+    ],
+    "on_limit": "close and switch to final answer",
+    "on_overflow": "reject, no silent truncation",
+    "default_final_reserve_including_stop": 4096,
+    "max_prompt_tokens_at_default_window": {
+      "low": 126462,
+      "medium": 124926,
+      "high": 122878,
+      "max": 114686
+    }
+  },
+  "evidence": {
+    "scope": "frozen donors and neutral TwinDelta parity only",
+    "report": "evaluation.md",
+    "results": "results.json",
+    "previous_experiments": {
+      "attention": "https://github.com/XRedMzK/ugtu-gpt/pull/4",
+      "ffn": "https://github.com/XRedMzK/ugtu-gpt/pull/5",
+      "residual_and_core": "https://github.com/XRedMzK/ugtu-gpt/pull/6"
+    }
+  },
+  "checkpoint_built": false,
+  "positional_encoding": {
+    "type": "partial_rotary",
+    "layers_one_based": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "apply_to": [
+      "query",
+      "key"
+    ],
+    "head_dim": 256,
+    "rotated_dim": 64,
+    "nonrotated_dim": 192,
+    "position_ids": "integer",
+    "phase_precision": "float32",
+    "text_axes": "identical",
+    "recurrent_layers_rope": false
+  }
+}
