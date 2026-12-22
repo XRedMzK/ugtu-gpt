@@ -1,0 +1,139 @@
+{
+  "family": "Hydrogenium 9B",
+  "date": "2026-12-22",
+  "scope": "text decoder and optional inference module",
+  "status": "selected for prototype",
+  "donor": "Qwen3.5-9B-Base",
+  "normalization": {
+    "type": "Qwen3_5RMSNorm",
+    "placement": "pre_attention_pre_ffn_and_final",
+    "residual_stream_width": 4096,
+    "count_on_residual_stream": 65,
+    "rms_norm_eps": 1e-06,
+    "gain": "1 + checkpoint_weight",
+    "accumulation": "float32",
+    "output_dtype": "bfloat16",
+    "gqa_qk_norm": "donor per-head RMSNorm, before rotation",
+    "twindelta_qk_norm": "donor L2",
+    "twindelta_output_norm": "donor gated RMSNorm after rejoining the V halves"
+  },
+  "positional_encoding": {
+    "type": "partial_rotary",
+    "layers_one_based": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "apply_to": [
+      "query",
+      "key"
+    ],
+    "head_dim": 256,
+    "rotated_dim": 64,
+    "nonrotated_dim": 192,
+    "rope_parameters": {
+      "rope_type": "default",
+      "rope_theta": 10000000,
+      "partial_rotary_factor": 0.25,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "mrope_interleaved": true
+    },
+    "position_ids": "integer",
+    "phase_precision": "float32",
+    "text_axes": "identical",
+    "recurrent_layers_rope": false,
+    "context_target_tokens": 131072,
+    "max_position_embeddings": 262144,
+    "max_tested_input_tokens_on_donor": 131072
+  },
+  "vocabulary": {
+    "vocab_size": 248320,
+    "embedding_dim": 4096,
+    "tie_word_embeddings": false,
+    "lm_head_bias": false,
+    "initialization": "separate donor tensors",
+    "parameters_per_table": 1017118720
+  },
+  "mtp": {
+    "separate_optional_module": true,
+    "default_enabled": false,
+    "auxiliary_training_loss_enabled": false,
+    "required_by_main_decoder": false,
+    "initialization": "15 donor mtp.* tensors",
+    "num_hidden_layers": 1,
+    "fc_in": 8192,
+    "fc_out": 4096,
+    "reuses_input_embedding": true,
+    "reuses_lm_head": true,
+    "inputs": [
+      "normalized embedding of token t",
+      "normalized final hidden at t-1"
+    ],
+    "proposal": "one token at t+1",
+    "verification": "greedy main decoder with two positions and rollback of unaccepted state",
+    "parameters": 243290624,
+    "bf16_weight_bytes": 486581248,
+    "extra_kv_bytes_at_131072_bf16": 536870912,
+    "production_ready": false,
+    "release_condition": "repeat paired parity and latency after changing the backbone or decoding backend"
+  },
+  "parameters": {
+    "base_text": 8953803264,
+    "twindelta": 9437184,
+    "main_text": 8963240448,
+    "with_optional_mtp": 9206531072,
+    "vision": 0
+  },
+  "prior_work": {
+    "attention": "https://github.com/XRedMzK/ugtu-gpt/pull/4",
+    "ffn": "https://github.com/XRedMzK/ugtu-gpt/pull/5"
+  },
+  "residual": {
+    "status": "approved",
+    "mechanism": "sequential_pre_rmsnorm",
+    "display_name": "Pre-RMSNorm + identity residual",
+    "layers": 32,
+    "streams": 1,
+    "width": 4096,
+    "residual_additions": 64,
+    "attention_then_ffn": true,
+    "attention_update": "u = x + Attention(RMSNorm_attn(x))",
+    "ffn_update": "y = u + DenseSwiGLU(RMSNorm_ffn(u))",
+    "residual_storage": "bfloat16",
+    "norm_accumulation": "float32",
+    "residual_gain": 1.0,
+    "new_parameters": 0,
+    "experiment": "H9-R1"
+  },
+  "ffn": {
+    "architecture": "Dense SwiGLU",
+    "intermediate_size": 12288,
+    "bias": false
+  },
+  "attention": {
+    "cycle": [
+      "TwinDelta",
+      "TwinDelta",
+      "TwinDelta",
+      "GQA"
+    ],
+    "repeat": 8,
+    "q_heads_gqa": 16,
+    "kv_heads_gqa": 4,
+    "head_dim_gqa": 256
+  },
+  "measurements": {
+    "H9-R1": "21 short in-memory fine-tunes on donor, no checkpoint saved",
+    "H9-Core-1": "frozen donor only",
+    "full_prototype_evaluated": false
+  }
+}
